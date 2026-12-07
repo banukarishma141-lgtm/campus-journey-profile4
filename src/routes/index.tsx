@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, GraduationCap, Mail } from "lucide-react";
+import { ArrowDown, ArrowUpRight, GraduationCap, Mail, Phone } from "lucide-react";
 
 import { education, facts, goals, profile, skills } from "@/content/portfolio";
 
@@ -180,11 +180,20 @@ function Index() {
             </h2>
             <a
               href={`mailto:${profile.email}`}
-              className="mt-12 inline-flex max-w-full items-center gap-3 border-b border-border pb-2 font-display text-2xl transition-colors hover:border-brand hover:text-brand sm:text-4xl"
+              className="mt-12 inline-flex max-w-full items-center gap-3 border-b border-border pb-2 font-display text-xl transition-colors hover:border-brand hover:text-brand sm:text-4xl"
             >
               <span className="min-w-0 break-all">{profile.email}</span>
               <ArrowUpRight className="size-6 shrink-0" aria-hidden />
             </a>
+            <p className="mt-8">
+              <a
+                href={`tel:${profile.phone.dial}`}
+                className="inline-flex items-center gap-3 font-mono text-base text-muted-foreground transition-colors hover:text-brand sm:text-lg"
+              >
+                <Phone className="size-4 shrink-0" aria-hidden />
+                {profile.phone.display}
+              </a>
+            </p>
           </div>
         </section>
       </main>

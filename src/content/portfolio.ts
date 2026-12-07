@@ -4,7 +4,8 @@ export const profile = {
   role: "CSD student",
   year: "1st year",
   university: "NRI University",
-  email: "karishma@example.com",
+  email: "karishmabanu0813@gmail.com",
+  phone: { display: "+91 93462 99381", dial: "+919346299381" },
   intro:
     "I'm a first-year Computer Science and Data Science student at NRI University. I'm just getting started, learning web development and Python one step at a time.",
   about: [
