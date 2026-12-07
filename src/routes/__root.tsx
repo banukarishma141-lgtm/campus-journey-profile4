@@ -81,18 +81,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Karishma Banu — Student Portfolio" },
+      { title: "Shaik Karishma Bhanu — Student Portfolio" },
       {
         name: "description",
-        content:
-          "Education, skills and achievements of Karishma Banu, a Computer Data Science student.",
+        content: "Portfolio of Shaik Karishma Bhanu, a 1st year CSD student at NRI University.",
       },
-      { name: "author", content: "Karishma Banu" },
-      { property: "og:title", content: "Karishma Banu — Student Portfolio" },
+      { name: "author", content: "Shaik Karishma Bhanu" },
+      { property: "og:title", content: "Shaik Karishma Bhanu — Student Portfolio" },
       {
         property: "og:description",
-        content:
-          "Education, skills and achievements of Karishma Banu, a Computer Data Science student.",
+        content: "Portfolio of Shaik Karishma Bhanu, a 1st year CSD student at NRI University.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -119,7 +117,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
         <HeadContent />
       </head>

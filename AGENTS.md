@@ -33,3 +33,4 @@ use the editor.
 
 - Portfolio copy (profile, education, projects, skills, achievements) lives in `src/content/portfolio.ts`; pages only render it. Why: words change often, layout rarely.
 - The accent color is the `brand` / `brand-soft` tokens in `src/styles.css`; shadcn's `accent` stays a neutral hover surface. Why: shadcn components use `accent` for hover backgrounds.
+- The site is dark-only: `className="dark"` on `<html>` in `src/routes/__root.tsx`, colors from the `.dark` block in `src/styles.css`. Why: the owner asked for a dark theme; no theme switch exists.

@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, GraduationCap, Mail } from "lucide-react";
 
-import { achievements, education, facts, profile, skills } from "@/content/portfolio";
+import { education, facts, goals, profile, skills } from "@/content/portfolio";
 
 const title = `${profile.name} — ${profile.role}`;
-const description = `Portfolio of ${profile.name}, a ${profile.role.toLowerCase()} in ${profile.location}: education, skills and achievements.`;
+const description = `Portfolio of ${profile.name}, a ${profile.year} CSD student at ${profile.university}: education, skills and goals.`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -68,7 +68,7 @@ function Index() {
         {/* Intro */}
         <section className="mx-auto max-w-6xl px-6 pb-20 pt-16 md:pb-28 md:pt-24">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            {profile.role} · {profile.classOf}
+            {profile.year} {profile.role} · {profile.university}
           </p>
           <h1 className="mt-6 max-w-5xl font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl">
             Finding the story hidden <em className="text-brand">in the data.</em>
@@ -85,8 +85,8 @@ function Index() {
                   <ArrowDown className="size-4" aria-hidden />
                 </a>
                 <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-                  <MapPin className="size-4" aria-hidden />
-                  {profile.location}
+                  <GraduationCap className="size-4" aria-hidden />
+                  {profile.university}
                 </span>
               </div>
             </div>
@@ -109,7 +109,7 @@ function Index() {
             <div>
               <SectionLabel index="01">About</SectionLabel>
               <h2 className="mt-5 font-display text-4xl tracking-tight sm:text-5xl">
-                Curious, practical, and happiest inside a spreadsheet.
+                A beginner with big plans.
               </h2>
               <div className="mt-8 space-y-5 text-base leading-relaxed text-muted-foreground">
                 {profile.about.map((p) => (
@@ -154,12 +154,14 @@ function Index() {
               </dl>
             </div>
             <div>
-              <SectionLabel index="04">Achievements</SectionLabel>
+              <SectionLabel index="04">Goals</SectionLabel>
               <ul className="mt-5 divide-y divide-border border-y border-border">
-                {achievements.map((a) => (
-                  <li key={a.text} className="grid grid-cols-[4rem_minmax(0,1fr)] gap-4 py-6">
-                    <span className="font-mono text-xs tracking-[0.15em] text-brand">{a.year}</span>
-                    <span className="leading-relaxed">{a.text}</span>
+                {goals.map((g, i) => (
+                  <li key={g} className="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 py-6">
+                    <span className="font-mono text-xs tracking-[0.15em] text-brand">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="leading-relaxed">{g}</span>
                   </li>
                 ))}
               </ul>
@@ -168,17 +170,17 @@ function Index() {
         </section>
 
         {/* Contact */}
-        <section id="contact" className="scroll-mt-20 bg-primary text-primary-foreground">
+        <section id="contact" className="scroll-mt-20 border-t border-border">
           <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary-foreground/60">
-              <span className="text-brand-soft">05</span> / Contact
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              <span className="text-brand">05</span> / Contact
             </p>
             <h2 className="mt-6 max-w-4xl font-display text-5xl leading-[1.05] tracking-tight sm:text-7xl">
-              Have an internship or an idea? <em className="text-brand-soft">Let's talk.</em>
+              Want to learn or build together? <em className="text-brand">Let's talk.</em>
             </h2>
             <a
               href={`mailto:${profile.email}`}
-              className="mt-12 inline-flex max-w-full items-center gap-3 border-b border-primary-foreground/40 pb-2 font-display text-2xl transition-colors hover:border-brand-soft hover:text-brand-soft sm:text-4xl"
+              className="mt-12 inline-flex max-w-full items-center gap-3 border-b border-border pb-2 font-display text-2xl transition-colors hover:border-brand hover:text-brand sm:text-4xl"
             >
               <span className="min-w-0 break-all">{profile.email}</span>
               <ArrowUpRight className="size-6 shrink-0" aria-hidden />
@@ -187,10 +189,10 @@ function Index() {
         </section>
       </main>
 
-      <footer className="bg-primary text-primary-foreground/60">
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 border-t border-primary-foreground/15 px-6 py-6 font-mono text-xs">
+      <footer className="text-muted-foreground">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 border-t border-border px-6 py-6 font-mono text-xs">
           <span>© 2026 {profile.name}</span>
-          <span>{profile.location}</span>
+          <span>{profile.university}</span>
         </div>
       </footer>
     </div>

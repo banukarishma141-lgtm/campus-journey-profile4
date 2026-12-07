@@ -1,49 +1,41 @@
 // All portfolio copy lives here so the page layout never needs editing to change the words.
 export const profile = {
-  name: "Karishma Banu",
-  role: "Computer Data Science student",
-  classOf: "Class of 2028",
-  location: "Chennai, India",
+  name: "Shaik Karishma Bhanu",
+  role: "CSD student",
+  year: "1st year",
+  university: "NRI University",
   email: "karishma@example.com",
   intro:
-    "I'm a third-year student who likes turning messy numbers into clear answers people can act on. Currently looking for a summer internship in data analysis.",
+    "I'm a first-year Computer Science and Data Science student at NRI University. I'm just getting started, learning web development and Python one step at a time.",
   about: [
-    "I got hooked on data when I charted my own class's attendance and spotted a pattern nobody had noticed. Since then I've loved the whole journey: cleaning a dataset, asking it good questions and explaining what it says in plain words.",
-    "Outside lectures I mentor first-year students in Python and statistics, help run our campus data club, and read far too much about how charts can mislead.",
+    "I'm at the very beginning of my journey in tech. Right now I'm building my basics: making simple web pages and writing my first Python programs.",
+    "I don't know everything yet, and that's the fun part. I enjoy learning new things, practising every day and slowly turning what I learn into things that work.",
   ],
 } as const;
 
 export const facts = [
-  { label: "CGPA out of 10", value: "8.9" },
-  { label: "Certifications", value: "6" },
-  { label: "Hackathons", value: "5" },
+  { label: "Year", value: "1st" },
+  { label: "Branch", value: "CSD" },
+  { label: "University", value: "NRI" },
 ] as const;
 
 export const education = [
   {
-    period: "2024 — 2028",
-    title: "B.Sc, Computer Data Science",
-    place: "Meridian College of Arts and Science, Chennai",
-    note: "Coursework: statistics, machine learning, databases, data visualisation, Python programming.",
-  },
-  {
-    period: "2022 — 2024",
-    title: "Higher Secondary, Computer Science stream",
-    place: "St. Anne's Higher Secondary School, Chennai",
-    note: "Graduated with 94%. School topper in computer science.",
+    period: "2026 — 2030",
+    title: "B.Tech, Computer Science and Data Science (CSD)",
+    place: "NRI University",
+    note: "Currently in my 1st year, building a strong base in programming.",
   },
 ] as const;
 
 export const skills = [
-  { group: "Languages", items: ["Python", "SQL", "R", "Java"] },
-  { group: "Data", items: ["Pandas", "NumPy", "scikit-learn", "Statistics", "Machine learning"] },
-  { group: "Tools", items: ["Power BI", "Tableau", "Excel", "Jupyter", "Git"] },
-  { group: "Strengths", items: ["Problem solving", "Teamwork", "Clear writing", "Mentoring"] },
+  { group: "Web", items: ["Web development", "HTML", "CSS", "JavaScript"] },
+  { group: "Programming", items: ["Python"] },
 ] as const;
 
-export const achievements = [
-  { year: "2026", text: "Finalist, Smart Campus Datathon — 140 teams" },
-  { year: "2025", text: "Dean's List for academic excellence, two semesters" },
-  { year: "2025", text: "Coordinator, campus Data Club — 8 workshops" },
-  { year: "2024", text: "Google Data Analytics certificate" },
+export const goals = [
+  "Get comfortable with Python by solving small problems every week",
+  "Build and publish my first complete website",
+  "Learn the basics of working with data",
+  "Keep improving my marks and my confidence in coding",
 ] as const;
