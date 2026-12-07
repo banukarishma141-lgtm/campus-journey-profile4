@@ -20,7 +20,13 @@ export const profile = {
       value: "banukarishma141-lgtm",
       url: "https://github.com/banukarishma141-lgtm",
     },
-    { kind: "linkedin", label: "LinkedIn", value: "Karishma Banu", url: null },
+    {
+      kind: "linkedin",
+      label: "LinkedIn",
+      value: "Karishma Banu",
+      // A people search, not a profile: she has no direct profile link yet.
+      url: "https://www.linkedin.com/search/results/people/?keywords=Karishma%20Banu",
+    },
   ] as { kind: "github" | "linkedin"; label: string; value: string; url: string | null }[],
   intro:
     "I'm a first-year Computer Science and Data Science student at NRI University. I'm just getting started, learning web development and Python one step at a time.",
