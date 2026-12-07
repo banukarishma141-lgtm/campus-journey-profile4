@@ -1,23 +1,198 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ArrowDown, ArrowUpRight, Mail, MapPin } from "lucide-react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { achievements, education, facts, profile, skills } from "@/content/portfolio";
+
+const title = `${profile.name} — ${profile.role}`;
+const description = `Portfolio of ${profile.name}, a ${profile.role.toLowerCase()} in ${profile.location}: education, skills and achievements.`;
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const sections = [
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
+] as const;
+
+function SectionLabel({ index, children }: { index: string; children: string }) {
+  return (
+    <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+      <span className="text-brand">{index}</span> / {children}
+    </p>
+  );
+}
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
+          <a href="#top" className="font-display text-xl tracking-tight">
+            {profile.name}
+            <span className="text-brand">.</span>
+          </a>
+          <nav aria-label="Sections" className="hidden items-center gap-8 md:flex">
+            {sections.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {s.label}
+              </a>
+            ))}
+          </nav>
+          <a
+            href={`mailto:${profile.email}`}
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-brand"
+          >
+            <Mail className="size-4" aria-hidden />
+            Say hello
+          </a>
+        </div>
+      </header>
+
+      <main id="top">
+        {/* Intro */}
+        <section className="mx-auto max-w-6xl px-6 pb-20 pt-16 md:pb-28 md:pt-24">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            {profile.role} · {profile.classOf}
+          </p>
+          <h1 className="mt-6 max-w-5xl font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl">
+            Finding the story hidden <em className="text-brand">in the data.</em>
+          </h1>
+          <div className="mt-12 grid gap-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+            <div className="max-w-xl">
+              <p className="text-lg leading-relaxed text-muted-foreground">{profile.intro}</p>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href="#about"
+                  className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-medium text-brand-foreground transition-transform hover:-translate-y-0.5"
+                >
+                  More about me
+                  <ArrowDown className="size-4" aria-hidden />
+                </a>
+                <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+                  <MapPin className="size-4" aria-hidden />
+                  {profile.location}
+                </span>
+              </div>
+            </div>
+            <dl className="grid grid-cols-3 gap-4 border-t border-border pt-6 md:gap-12">
+              {facts.map((f) => (
+                <div key={f.label}>
+                  <dd className="font-display text-3xl sm:text-4xl">{f.value}</dd>
+                  <dt className="mt-1 font-mono text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
+                    {f.label}
+                  </dt>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* About and education */}
+        <section id="about" className="scroll-mt-20 border-t border-border">
+          <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-2 md:gap-20 md:py-28">
+            <div>
+              <SectionLabel index="01">About</SectionLabel>
+              <h2 className="mt-5 font-display text-4xl tracking-tight sm:text-5xl">
+                Curious, practical, and happiest inside a spreadsheet.
+              </h2>
+              <div className="mt-8 space-y-5 text-base leading-relaxed text-muted-foreground">
+                {profile.about.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </div>
+            <div>
+              <SectionLabel index="02">Education</SectionLabel>
+              <ol className="mt-5 divide-y divide-border border-y border-border">
+                {education.map((e) => (
+                  <li key={e.title} className="py-7">
+                    <p className="font-mono text-xs tracking-[0.15em] text-brand">{e.period}</p>
+                    <h3 className="mt-2 font-display text-2xl">{e.title}</h3>
+                    <p className="mt-1 text-sm font-medium">{e.place}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{e.note}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        {/* Skills and achievements */}
+        <section id="skills" className="scroll-mt-20 border-t border-border bg-card">
+          <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-2 md:gap-20 md:py-28">
+            <div>
+              <SectionLabel index="03">Skills</SectionLabel>
+              <dl className="mt-5 divide-y divide-border border-y border-border">
+                {skills.map((s) => (
+                  <div key={s.group} className="grid gap-3 py-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+                    <dt className="font-display text-xl">{s.group}</dt>
+                    <dd className="flex flex-wrap gap-2">
+                      {s.items.map((item) => (
+                        <span key={item} className="rounded-md bg-secondary px-3 py-1.5 text-sm">
+                          {item}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div>
+              <SectionLabel index="04">Achievements</SectionLabel>
+              <ul className="mt-5 divide-y divide-border border-y border-border">
+                {achievements.map((a) => (
+                  <li key={a.text} className="grid grid-cols-[4rem_minmax(0,1fr)] gap-4 py-6">
+                    <span className="font-mono text-xs tracking-[0.15em] text-brand">{a.year}</span>
+                    <span className="leading-relaxed">{a.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="scroll-mt-20 bg-primary text-primary-foreground">
+          <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary-foreground/60">
+              <span className="text-brand-soft">05</span> / Contact
+            </p>
+            <h2 className="mt-6 max-w-4xl font-display text-5xl leading-[1.05] tracking-tight sm:text-7xl">
+              Have an internship or an idea? <em className="text-brand-soft">Let's talk.</em>
+            </h2>
+            <a
+              href={`mailto:${profile.email}`}
+              className="mt-12 inline-flex max-w-full items-center gap-3 border-b border-primary-foreground/40 pb-2 font-display text-2xl transition-colors hover:border-brand-soft hover:text-brand-soft sm:text-4xl"
+            >
+              <span className="min-w-0 break-all">{profile.email}</span>
+              <ArrowUpRight className="size-6 shrink-0" aria-hidden />
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-primary text-primary-foreground/60">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 border-t border-primary-foreground/15 px-6 py-6 font-mono text-xs">
+          <span>© 2026 {profile.name}</span>
+          <span>{profile.location}</span>
+        </div>
+      </footer>
     </div>
   );
 }

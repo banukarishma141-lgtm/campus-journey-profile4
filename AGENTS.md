@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Portfolio copy (profile, education, projects, skills, achievements) lives in `src/content/portfolio.ts`; pages only render it. Why: words change often, layout rarely.
+- The accent color is the `brand` / `brand-soft` tokens in `src/styles.css`; shadcn's `accent` stays a neutral hover surface. Why: shadcn components use `accent` for hover backgrounds.
