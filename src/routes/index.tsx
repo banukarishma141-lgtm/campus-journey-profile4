@@ -1,13 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, GraduationCap, Mail, Phone } from "lucide-react";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { ArrowDown, ArrowUpRight, GraduationCap, Lock, Mail, Phone } from "lucide-react";
 
-import portrait from "@/assets/karishma-portrait.jpg.asset.json";
-import { education, facts, goals, profile, skills } from "@/content/portfolio";
+import { siteName } from "@/content/site";
+import { getPortfolio, lockSite } from "@/lib/gate.functions";
 
-const title = `${profile.name} — ${profile.role}`;
-const description = `Portfolio of ${profile.name}, a ${profile.year} CSD student at ${profile.university}: education, skills and goals.`;
+const title = `${siteName} — Portfolio`;
+const description = `The personal portfolio of ${siteName}.`;
 
+// Everything on this page comes from the password-gated server function; a locked visitor is
+// redirected to /unlock and receives none of it.
 export const Route = createFileRoute("/")({
+  loader: () => getPortfolio(),
   head: () => ({
     meta: [
       { title },
@@ -15,10 +19,26 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex" },
     ],
   }),
   component: Index,
+  errorComponent: () => (
+    <div className="flex min-h-screen items-center justify-center bg-background px-6 text-center text-foreground">
+      <p>
+        This page didn't load.{" "}
+        <a href="/" className="text-brand underline">
+          Try again
+        </a>
+      </p>
+    </div>
+  ),
+  notFoundComponent: () => (
+    <div className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
+      <p>Page not found.</p>
+    </div>
+  ),
 });
 
 const sections = [
@@ -36,6 +56,15 @@ function SectionLabel({ index, children }: { index: string; children: string }) 
 }
 
 function Index() {
+  const { profile, facts, education, skills, goals, portraitUrl } = Route.useLoaderData();
+  const router = useRouter();
+  const lock = useServerFn(lockSite);
+
+  async function onLock() {
+    await lock();
+    await router.navigate({ to: "/unlock" });
+  }
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur-md">
@@ -102,7 +131,7 @@ function Index() {
                 className="absolute -bottom-3 -right-3 size-full rounded-2xl border border-brand"
               />
               <img
-                src={portrait.url}
+                src={portraitUrl}
                 alt={`Portrait of ${profile.name}`}
                 width={1024}
                 height={1280}
@@ -221,7 +250,14 @@ function Index() {
       <footer className="text-muted-foreground">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 border-t border-border px-6 py-6 font-mono text-xs">
           <span>© 2026 {profile.name}</span>
-          <span>{profile.university}</span>
+          <button
+            type="button"
+            onClick={onLock}
+            className="inline-flex items-center gap-2 transition-colors hover:text-brand"
+          >
+            <Lock className="size-3.5" aria-hidden />
+            Lock portfolio
+          </button>
         </div>
       </footer>
     </div>

@@ -81,16 +81,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Shaik Karishma Bhanu — Student Portfolio" },
+      { title: "Shaik Karishma Bhanu — Portfolio" },
       {
         name: "description",
-        content: "Portfolio of Shaik Karishma Bhanu, a 1st year CSD student at NRI University.",
+        content: "The personal portfolio of Shaik Karishma Bhanu.",
       },
       { name: "author", content: "Shaik Karishma Bhanu" },
-      { property: "og:title", content: "Shaik Karishma Bhanu — Student Portfolio" },
+      { property: "og:title", content: "Shaik Karishma Bhanu — Portfolio" },
       {
         property: "og:description",
-        content: "Portfolio of Shaik Karishma Bhanu, a 1st year CSD student at NRI University.",
+        content: "The personal portfolio of Shaik Karishma Bhanu.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

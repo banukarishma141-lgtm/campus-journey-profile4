@@ -1,4 +1,10 @@
 // All portfolio copy lives here so the page layout never needs editing to change the words.
+// Server-only on purpose: the site is password-locked, so none of this may reach the browser
+// bundle. It is sent only by the gated server function in src/lib/gate.functions.ts.
+import portrait from "@/assets/karishma-portrait.jpg.asset.json";
+
+export const portraitUrl = portrait.url;
+
 export const profile = {
   name: "Shaik Karishma Bhanu",
   role: "CSD student",
