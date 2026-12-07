@@ -6,4 +6,4 @@
 - [x] Real contact email and phone number
 - [x] Fourth section shows learning goals (approved)
 - [x] Password lock on the whole portfolio
-- [ ] Karishma enters her password in the private form — waiting on her
+- [x] Password saved through the private form
