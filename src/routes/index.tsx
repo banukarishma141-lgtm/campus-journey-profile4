@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, GraduationCap, Mail, Phone } from "lucide-react";
 
+import portrait from "@/assets/karishma-portrait.jpg.asset.json";
 import { education, facts, goals, profile, skills } from "@/content/portfolio";
 
 const title = `${profile.name} — ${profile.role}`;
@@ -38,8 +39,11 @@ function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
-          <a href="#top" className="font-display text-xl tracking-tight">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-6 py-4 sm:gap-6">
+          <a
+            href="#top"
+            className="min-w-0 truncate font-display text-lg tracking-tight sm:text-xl"
+          >
             {profile.name}
             <span className="text-brand">.</span>
           </a>
@@ -56,7 +60,7 @@ function Index() {
           </nav>
           <a
             href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-brand"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-brand"
           >
             <Mail className="size-4" aria-hidden />
             Say hello
@@ -66,16 +70,18 @@ function Index() {
 
       <main id="top">
         {/* Intro */}
-        <section className="mx-auto max-w-6xl px-6 pb-20 pt-16 md:pb-28 md:pt-24">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            {profile.year} {profile.role} · {profile.university}
-          </p>
-          <h1 className="mt-6 max-w-5xl font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl">
-            Finding the story hidden <em className="text-brand">in the data.</em>
-          </h1>
-          <div className="mt-12 grid gap-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-            <div className="max-w-xl">
-              <p className="text-lg leading-relaxed text-muted-foreground">{profile.intro}</p>
+        <section className="mx-auto max-w-6xl px-6 pb-20 pt-12 md:pb-28 md:pt-20">
+          <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_20rem] md:items-center lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                {profile.year} {profile.role} · {profile.university}
+              </p>
+              <h1 className="mt-6 font-display text-5xl leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+                Finding the story hidden <em className="text-brand">in the data.</em>
+              </h1>
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
+                {profile.intro}
+              </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
                   href="#about"
@@ -90,17 +96,31 @@ function Index() {
                 </span>
               </div>
             </div>
-            <dl className="grid grid-cols-3 gap-4 border-t border-border pt-6 md:gap-12">
-              {facts.map((f) => (
-                <div key={f.label}>
-                  <dd className="font-display text-3xl sm:text-4xl">{f.value}</dd>
-                  <dt className="mt-1 font-mono text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
-                    {f.label}
-                  </dt>
-                </div>
-              ))}
-            </dl>
+            <figure className="relative mx-auto w-full max-w-xs md:max-w-none">
+              <div
+                aria-hidden
+                className="absolute -bottom-3 -right-3 size-full rounded-2xl border border-brand"
+              />
+              <img
+                src={portrait.url}
+                alt={`Portrait of ${profile.name}`}
+                width={1024}
+                height={1280}
+                fetchPriority="high"
+                className="relative aspect-4/5 w-full rounded-2xl border border-border object-cover object-top"
+              />
+            </figure>
           </div>
+          <dl className="mt-16 grid grid-cols-3 gap-4 border-t border-border pt-6 md:max-w-xl md:gap-12">
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dd className="font-display text-3xl sm:text-4xl">{f.value}</dd>
+                <dt className="mt-1 font-mono text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
+                  {f.label}
+                </dt>
+              </div>
+            ))}
+          </dl>
         </section>
 
         {/* About and education */}
