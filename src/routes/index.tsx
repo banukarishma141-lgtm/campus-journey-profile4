@@ -1,6 +1,15 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowDown, ArrowUpRight, GraduationCap, Lock, Mail, Phone } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Github,
+  GraduationCap,
+  Linkedin,
+  Lock,
+  Mail,
+  Phone,
+} from "lucide-react";
 
 import { siteName } from "@/content/site";
 import { getPortfolio, lockSite } from "@/lib/gate.functions";
@@ -243,6 +252,36 @@ function Index() {
                 {profile.phone.display}
               </a>
             </p>
+            <ul className="mt-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-10">
+              {profile.links.map((link) => {
+                const Icon = link.kind === "github" ? Github : Linkedin;
+                const content = (
+                  <>
+                    <Icon className="size-4 shrink-0" aria-hidden />
+                    <span className="text-foreground">{link.label}</span>
+                    <span className="min-w-0 break-all">{link.value}</span>
+                  </>
+                );
+                const base =
+                  "inline-flex max-w-full items-center gap-3 font-mono text-base text-muted-foreground sm:text-lg";
+                return (
+                  <li key={link.kind} className="min-w-0">
+                    {link.url ? (
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`${base} transition-colors hover:text-brand`}
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      <span className={base}>{content}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
       </main>

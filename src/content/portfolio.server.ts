@@ -12,6 +12,16 @@ export const profile = {
   university: "NRI University",
   email: "karishmabanu0813@gmail.com",
   phone: { display: "+91 93462 99381", dial: "+919346299381" },
+  // A link without a url is shown as plain text.
+  links: [
+    {
+      kind: "github",
+      label: "GitHub",
+      value: "banukarishma141-lgtm",
+      url: "https://github.com/banukarishma141-lgtm",
+    },
+    { kind: "linkedin", label: "LinkedIn", value: "Karishma Banu", url: null },
+  ] as { kind: "github" | "linkedin"; label: string; value: string; url: string | null }[],
   intro:
     "I'm a first-year Computer Science and Data Science student at NRI University. I'm just getting started, learning web development and Python one step at a time.",
   about: [
