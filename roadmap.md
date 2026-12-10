@@ -7,3 +7,4 @@
 - [x] Fourth section shows learning goals (approved)
 - [x] Password lock on the whole portfolio
 - [x] Password saved through the private form
+- [x] Download resume button (resume made from portfolio details until she sends her own)

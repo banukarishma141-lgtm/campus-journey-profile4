@@ -2,8 +2,12 @@
 // Server-only on purpose: the site is password-locked, so none of this may reach the browser
 // bundle. It is sent only by the gated server function in src/lib/gate.functions.ts.
 import portrait from "@/assets/karishma-portrait.jpg.asset.json";
+import resumeFile from "@/assets/karishma-resume.pdf.asset.json";
 
 export const portraitUrl = portrait.url;
+
+// The resume file and the name it is saved under on the visitor's device.
+export const resume = { url: resumeFile.url, filename: "Shaik-Karishma-Bhanu-Resume.pdf" };
 
 export const profile = {
   name: "Shaik Karishma Bhanu",

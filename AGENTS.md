@@ -35,3 +35,4 @@ use the editor.
 - Only `src/content/site.ts` (the owner's name) is public copy. The lock uses the `SITE_PASSWORD` and `SESSION_SECRET` secrets; password comparison stays in `src/lib/gate.server.ts`. Why: one shared password gate, no accounts.
 - The accent color is the `brand` / `brand-soft` tokens in `src/styles.css`; shadcn's `accent` stays a neutral hover surface. Why: shadcn components use `accent` for hover backgrounds.
 - The site is dark-only: `className="dark"` on `<html>` in `src/routes/__root.tsx`, colors from the `.dark` block in `src/styles.css`. Why: the owner asked for a dark theme; no theme switch exists.
+- The resume PDF is a CDN asset (`src/assets/karishma-resume.pdf.asset.json`) whose URL is exported from `src/content/portfolio.server.ts` and sent only by `getPortfolio`; replace the file by uploading a new asset and swapping the pointer. Why: same gating as the portrait, and a same-origin URL lets the `download` attribute save it.

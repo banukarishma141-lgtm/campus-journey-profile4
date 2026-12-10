@@ -3,7 +3,15 @@ import { createServerFn } from "@tanstack/react-start";
 import { useSession } from "@tanstack/react-start/server";
 import { z } from "zod";
 
-import { education, facts, goals, portraitUrl, profile, skills } from "@/content/portfolio.server";
+import {
+  education,
+  facts,
+  goals,
+  portraitUrl,
+  profile,
+  resume,
+  skills,
+} from "@/content/portfolio.server";
 
 import { passwordMatches } from "./gate.server";
 
@@ -38,7 +46,7 @@ export const unlockSite = createServerFn({ method: "POST" })
 export const getPortfolio = createServerFn({ method: "GET" }).handler(async () => {
   const session = await useSession<GateSession>(sessionConfig());
   if (!session.data.unlocked) throw redirect({ to: "/unlock" });
-  return { profile, facts, education, skills, goals, portraitUrl };
+  return { profile, facts, education, skills, goals, portraitUrl, resume };
 });
 
 export const lockSite = createServerFn({ method: "POST" }).handler(async () => {

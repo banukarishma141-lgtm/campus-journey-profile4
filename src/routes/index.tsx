@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import {
   ArrowDown,
   ArrowUpRight,
+  Download,
   Github,
   GraduationCap,
   Linkedin,
@@ -65,7 +66,7 @@ function SectionLabel({ index, children }: { index: string; children: string }) 
 }
 
 function Index() {
-  const { profile, facts, education, skills, goals, portraitUrl } = Route.useLoaderData();
+  const { profile, facts, education, skills, goals, portraitUrl, resume } = Route.useLoaderData();
   const router = useRouter();
   const lock = useServerFn(lockSite);
 
@@ -127,6 +128,14 @@ function Index() {
                 >
                   More about me
                   <ArrowDown className="size-4" aria-hidden />
+                </a>
+                <a
+                  href={resume.url}
+                  download={resume.filename}
+                  className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-brand hover:text-brand"
+                >
+                  <Download className="size-4" aria-hidden />
+                  Download resume
                 </a>
                 <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
                   <GraduationCap className="size-4" aria-hidden />
